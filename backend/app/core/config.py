@@ -83,6 +83,8 @@ class Settings(BaseSettings):
                 raise ValueError("SECRET_KEY must be a random value of at least 32 characters in production.")
             if self.database_url.startswith("sqlite"):
                 raise ValueError("DATABASE_URL must point to PostgreSQL (Supabase) in production.")
+            if not self.trusted_host_list or self.trusted_host_list == ["*"]:
+                raise ValueError("TRUSTED_HOSTS must be set to specific hostnames in production.")
         return self
 
     @property
