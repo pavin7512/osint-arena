@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Submissions · Photo OSINT Arena</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/styles.css">
+</head>
+<body data-role="participant" data-page="submissions">
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="Primary navigation"></aside>
+    <div class="sidebar-scrim" id="sidebar-scrim"></div>
+    <div class="app-main">
+      <header class="topbar" id="topbar"></header>
+      <main class="page">
+        <div class="page-heading">
+          <div>
+            <span class="eyebrow">Attempt history</span>
+            <h1>My Submissions</h1>
+            <p>Every attempt is stored separately and cannot be changed after submission. Your highest valid evaluated attempt per challenge counts toward your total.</p>
+          </div>
+          <div class="page-actions">
+            <a class="btn btn-primary" href="/participant/challenges.html"><i data-lucide="scan-search"></i>Investigate a challenge</a>
+          </div>
+        </div>
+
+        <div id="p-submissions-note" class="mini-note mb-3">
+          <i data-lucide="info"></i>
+          <span>Marks and judge comments appear here only after an administrator finalizes an evaluation and releases results.</span>
+        </div>
+
+        <section class="card filter-bar" aria-label="Submission filters">
+          <div class="filter-field wide">
+            <label for="p-submission-challenge">Challenge</label>
+            <select id="p-submission-challenge"><option value="">All challenges</option></select>
+          </div>
+          <div class="filter-field">
+            <label for="p-submission-status">Status</label>
+            <select id="p-submission-status">
+              <option value="">All statuses</option>
+              <option value="submitted">Submitted</option>
+              <option value="under_review">Under Review</option>
+              <option value="evaluated">Evaluated</option>
+              <option value="rejected">Rejected</option>
+            </select>
+          </div>
+        </section>
+
+        <section class="card table-card">
+          <div class="table-wrap" id="p-submissions-table"><div class="loading-block"><span class="spinner"></span><span>Loading your submissions…</span></div></div>
+        </section>
+        <div id="p-submissions-pagination"></div>
+      </main>
+    </div>
+  </div>
+  <div id="modal-root"></div>
+  <div id="toast-root" aria-live="polite"></div>
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+  <script src="/config/runtime.js"></script>
+  <script src="/config/api.js"></script>
+  <script src="/assets/js/api.js"></script>
+  <script src="/assets/js/ui.js"></script>
+  <script src="/assets/js/shell.js"></script>
+  <script src="/assets/js/participant.js"></script>
+</body>
+</html>

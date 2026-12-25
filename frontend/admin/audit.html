@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Audit Logs · Photo OSINT Arena</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/styles.css">
+</head>
+<body data-role="admin" data-page="audit">
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="Primary navigation"></aside>
+    <div class="sidebar-scrim" id="sidebar-scrim"></div>
+    <div class="app-main">
+      <header class="topbar" id="topbar"></header>
+      <main class="page">
+        <div class="page-heading">
+          <div>
+            <span class="eyebrow">Accountability</span>
+            <h1>Audit Logs</h1>
+            <p>A chronological record of logins, account changes, competition controls, challenge updates, submissions, evaluations, finalisation and score recalculations.</p>
+          </div>
+          <div class="page-actions">
+            <button type="button" class="btn btn-secondary" id="audit-refresh-btn"><i data-lucide="refresh-cw"></i>Refresh</button>
+          </div>
+        </div>
+
+        <section class="card filter-bar" aria-label="Audit filters">
+          <div class="filter-field wide">
+            <label for="audit-search">Search</label>
+            <div class="search-wrap"><i data-lucide="search"></i><input id="audit-search" type="search" placeholder="Action, entity type or entity ID" autocomplete="off"></div>
+          </div>
+          <div class="filter-field">
+            <label for="audit-action">Action</label>
+            <select id="audit-action"><option value="">All actions</option></select>
+          </div>
+        </section>
+
+        <section class="card table-card">
+          <div class="table-wrap" id="audit-table"><div class="loading-block"><span class="spinner"></span><span>Loading audit trail…</span></div></div>
+        </section>
+        <div id="audit-pagination"></div>
+      </main>
+    </div>
+  </div>
+  <div id="modal-root"></div>
+  <div id="toast-root" aria-live="polite"></div>
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+  <script src="/config/runtime.js"></script>
+  <script src="/config/api.js"></script>
+  <script src="/assets/js/api.js"></script>
+  <script src="/assets/js/ui.js"></script>
+  <script src="/assets/js/shell.js"></script>
+  <script src="/assets/js/admin.js"></script>
+</body>
+</html>

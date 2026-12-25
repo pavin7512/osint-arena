@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign in · Photo OSINT Arena</title>
+  <meta name="description" content="Secure sign-in for participants, judges and organizers of the Photo OSINT Arena competition.">
+  <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/styles.css">
+</head>
+<body class="auth-page" data-page="login">
+  <main class="auth-layout">
+    <section class="auth-visual" aria-label="About Photo OSINT Arena">
+      <div class="auth-orbit" aria-hidden="true">
+        <span class="ring"></span><span class="ring"></span><span class="ring"></span><span class="ring"></span>
+        <span class="cross-h"></span><span class="cross-v"></span>
+        <span class="ping"></span>
+        <span class="coord">19.075984° N · 72.877656° E</span>
+      </div>
+      <div>
+        <a class="auth-brand" href="/login.html">
+          <img src="/assets/images/logo.svg" alt="">
+          <span class="auth-brand-text"><span class="name">PHOTO OSINT <em>ARENA</em></span><span class="tag">Investigate · Discover · Verify</span></span>
+        </a>
+      </div>
+      <div class="auth-hero">
+        <span class="eyebrow">Inter-college photo intelligence competition</span>
+        <h1 class="mt-2">Every photograph<br>hides a <span>location.</span></h1>
+        <p>Investigate competition photographs with public sources, document verifiable evidence, and present findings that stand up to review.</p>
+        <div class="auth-features">
+          <div class="auth-feature">
+            <span class="icon-wrap"><i data-lucide="scan-search"></i></span>
+            <div><strong>Real photo investigations</strong><span>Examine landmarks, architecture, metadata and visual clues in one workspace.</span></div>
+          </div>
+          <div class="auth-feature">
+            <span class="icon-wrap"><i data-lucide="link-2"></i></span>
+            <div><strong>Evidence-first submissions</strong><span>Attach source URLs, coordinates and a clear methodology to every attempt.</span></div>
+          </div>
+          <div class="auth-feature">
+            <span class="icon-wrap"><i data-lucide="shield-check"></i></span>
+            <div><strong>Controlled, auditable scoring</strong><span>Judges evaluate against a rubric, administrators finalize, and every action is logged.</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="auth-visual-footer">
+        <span>One continuous session</span><span class="dot"></span><span>Private challenge storage</span><span class="dot"></span><span>Server-controlled timing</span>
+      </div>
+    </section>
+
+    <section class="auth-panel">
+      <a class="mobile-brand" href="/login.html">
+        <img src="/assets/images/logo.svg" alt="">
+        <span class="auth-brand-text"><span class="name">PHOTO OSINT <em>ARENA</em></span><span class="tag">Investigate · Discover · Verify</span></span>
+      </a>
+      <div class="auth-card">
+        <div class="auth-card-head">
+          <span class="eyebrow blue">Secure access</span>
+          <h1>Welcome back, investigator.</h1>
+          <p>Sign in with the credentials provided by your competition organizer.</p>
+        </div>
+        <div id="login-alert" class="alert" role="alert" hidden></div>
+        <form id="login-form" novalidate>
+          <div>
+            <label for="identifier">Email or username</label>
+            <input id="identifier" name="identifier" type="text" autocomplete="username" placeholder="you@college.edu or your username" maxlength="254" required>
+          </div>
+          <div>
+            <label for="password">Password</label>
+            <div class="password-field">
+              <input id="password" name="password" type="password" autocomplete="current-password" placeholder="Enter your password" maxlength="128" required>
+              <button type="button" class="password-toggle" data-toggle-password="password" aria-label="Show password"><i data-lucide="eye"></i></button>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary btn-lg btn-block" id="login-submit"><i data-lucide="log-in"></i>Sign in securely</button>
+        </form>
+        <div class="auth-note">
+          <i data-lucide="shield-check"></i>
+          <span>Accounts are created only by competition administrators. There is no public sign-up.</span>
+        </div>
+      </div>
+      <div class="auth-footer">PHOTO OSINT ARENA · Investigate. Discover. Verify.</div>
+    </section>
+  </main>
+  <div id="toast-root" aria-live="polite"></div>
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+  <script src="/config/runtime.js"></script>
+  <script src="/config/api.js"></script>
+  <script src="/assets/js/api.js"></script>
+  <script src="/assets/js/ui.js"></script>
+  <script src="/assets/js/auth.js"></script>
+</body>
+</html>

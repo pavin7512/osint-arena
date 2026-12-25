@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Operations Dashboard · Photo OSINT Arena</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/styles.css">
+</head>
+<body data-role="admin" data-page="dashboard">
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="Primary navigation"></aside>
+    <div class="sidebar-scrim" id="sidebar-scrim"></div>
+    <div class="app-main">
+      <header class="topbar" id="topbar"></header>
+      <main class="page">
+        <div class="page-heading">
+          <div>
+            <span class="eyebrow">Command center</span>
+            <h1>Operations Dashboard</h1>
+            <p>Live competition state, evaluation progress and the latest participant activity — all in one place.</p>
+          </div>
+          <div class="page-actions">
+            <a class="btn btn-secondary" href="/admin/reports.html"><i data-lucide="file-bar-chart"></i>View reports</a>
+            <a class="btn btn-primary" href="/admin/challenges.html"><i data-lucide="plus"></i>New challenge</a>
+          </div>
+        </div>
+        <div id="dash-content"><div class="loading-block"><span class="spinner"></span><span>Loading dashboard…</span></div></div>
+      </main>
+    </div>
+  </div>
+  <div id="modal-root"></div>
+  <div id="toast-root" aria-live="polite"></div>
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+  <script src="/config/runtime.js"></script>
+  <script src="/config/api.js"></script>
+  <script src="/assets/js/api.js"></script>
+  <script src="/assets/js/ui.js"></script>
+  <script src="/assets/js/shell.js"></script>
+  <script src="/assets/js/admin.js"></script>
+</body>
+</html>

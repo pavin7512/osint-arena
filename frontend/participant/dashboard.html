@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard · Photo OSINT Arena</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/styles.css">
+</head>
+<body data-role="participant" data-page="dashboard">
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="Primary navigation"></aside>
+    <div class="sidebar-scrim" id="sidebar-scrim"></div>
+    <div class="app-main">
+      <header class="topbar" id="topbar"></header>
+      <main class="page">
+        <div class="page-heading">
+          <div>
+            <span class="eyebrow">Participant portal</span>
+            <h1 id="participant-welcome">Welcome, investigator.</h1>
+            <p id="participant-welcome-sub">Your personal competition overview, countdown and latest submissions.</p>
+          </div>
+          <div class="page-actions">
+            <a class="btn btn-primary" href="/participant/challenges.html"><i data-lucide="images"></i>Browse challenges</a>
+          </div>
+        </div>
+        <div id="participant-dashboard"><div class="loading-block"><span class="spinner"></span><span>Loading your dashboard…</span></div></div>
+      </main>
+    </div>
+  </div>
+  <div id="modal-root"></div>
+  <div id="toast-root" aria-live="polite"></div>
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+  <script src="/config/runtime.js"></script>
+  <script src="/config/api.js"></script>
+  <script src="/assets/js/api.js"></script>
+  <script src="/assets/js/ui.js"></script>
+  <script src="/assets/js/shell.js"></script>
+  <script src="/assets/js/participant.js"></script>
+</body>
+</html>

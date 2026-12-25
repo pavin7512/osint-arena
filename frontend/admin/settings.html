@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Settings · Photo OSINT Arena</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/styles.css">
+</head>
+<body data-role="admin" data-page="settings">
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="Primary navigation"></aside>
+    <div class="sidebar-scrim" id="sidebar-scrim"></div>
+    <div class="app-main">
+      <header class="topbar" id="topbar"></header>
+      <main class="page">
+        <div class="page-heading">
+          <div>
+            <span class="eyebrow">Configuration</span>
+            <h1>Settings</h1>
+            <p>Platform-level options and your administrator account security.</p>
+          </div>
+          <div class="page-actions">
+            <a class="btn btn-secondary" href="/admin/competition.html"><i data-lucide="trophy"></i>Competition settings</a>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <section class="card">
+            <div class="card-head">
+              <div><h2>Platform settings</h2><p>Options that apply across the competition platform.</p></div>
+            </div>
+            <div class="card-body">
+              <div id="platform-settings-alert" class="alert mb-3" role="alert" hidden></div>
+              <form id="platform-settings-form" class="form-grid">
+                <div>
+                  <label for="participant-id-year">Participant ID year</label>
+                  <input id="participant-id-year" type="number" min="2020" max="2100" step="1" required>
+                  <div class="field-hint">New participant accounts receive IDs in the format <span class="inline-code">POA-YYYY-001</span>. Changing the year affects only accounts created afterwards.</div>
+                </div>
+                <div class="suspicious-box" style="margin-top:0;">
+                  <label class="checkbox-row" for="results-visible">
+                    <input id="results-visible" type="checkbox">
+                    <span><strong>Release personal results to participants</strong><br><span class="muted text-sm">When enabled, each participant can see only their own total score and evaluated attempts. The global leaderboard always stays private to organizers.</span></span>
+                  </label>
+                </div>
+                <div class="form-actions">
+                  <button type="submit" class="btn btn-primary" id="platform-settings-submit"><i data-lucide="save"></i>Save platform settings</button>
+                </div>
+              </form>
+            </div>
+          </section>
+
+          <div class="stack">
+            <section class="card">
+              <div class="card-head"><div><h2>Administrator account</h2><p>Your organizer identity for this competition.</p></div></div>
+              <div class="card-body" id="admin-account-card"><div class="loading-block"><span class="spinner"></span><span>Loading account…</span></div></div>
+            </section>
+
+            <section class="card">
+              <div class="card-head"><div><h2>Change password</h2><p>Changing your password signs out all other sessions.</p></div></div>
+              <div class="card-body">
+                <div id="settings-password-alert" class="alert mb-3" role="alert" hidden></div>
+                <form id="settings-password-form" class="form-grid">
+                  <div>
+                    <label for="settings-current-password">Current password</label>
+                    <input id="settings-current-password" type="password" autocomplete="current-password" maxlength="128" required>
+                  </div>
+                  <div class="form-grid cols-2">
+                    <div>
+                      <label for="settings-new-password">New password</label>
+                      <input id="settings-new-password" type="password" autocomplete="new-password" maxlength="128" required>
+                    </div>
+                    <div>
+                      <label for="settings-confirm-password">Confirm new password</label>
+                      <input id="settings-confirm-password" type="password" autocomplete="new-password" maxlength="128" required>
+                    </div>
+                  </div>
+                  <div class="field-hint">Use at least 10 characters with a mix of uppercase, lowercase, numbers and special characters. Do not include your name, username or email.</div>
+                  <div class="form-actions">
+                    <button type="submit" class="btn btn-secondary" id="settings-password-submit"><i data-lucide="key-round"></i>Update password</button>
+                  </div>
+                </form>
+              </div>
+            </section>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+  <div id="modal-root"></div>
+  <div id="toast-root" aria-live="polite"></div>
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+  <script src="/config/runtime.js"></script>
+  <script src="/config/api.js"></script>
+  <script src="/assets/js/api.js"></script>
+  <script src="/assets/js/ui.js"></script>
+  <script src="/assets/js/shell.js"></script>
+  <script src="/assets/js/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,43 @@
+# Environment files and secrets
+.env
+.env.*
+!.env.example
+backend/.env
+backend/.env.*
+!backend/.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Local databases and uploaded media (never commit participant data)
+*.db
+*.sqlite
+*.sqlite3
+backend/*.db
+backend/storage_data/
+storage_data/
+
+# Node / OS / editors
+node_modules/
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Build output / logs
+dist/
+*.log
+*.pid
+
+# Local QA artefacts
+qa/
+screenshots/

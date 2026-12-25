@@ -1,0 +1,49 @@
+# Render Blueprint for the PHOTO OSINT ARENA backend (free web service).
+# Docs: https://render.com/docs/blueprint-spec
+# Secrets are marked "sync: false"; Render asks for them in the dashboard and never stores them in Git.
+services:
+  - type: web
+    name: photo-osint-arena-api
+    runtime: python
+    plan: free
+    region: singapore
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt && alembic upgrade head
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT --proxy-headers
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.9
+      - key: ENVIRONMENT
+        value: production
+      - key: DATABASE_URL
+        sync: false
+      - key: SECRET_KEY
+        sync: false
+      - key: PUBLIC_BASE_URL
+        sync: false
+      - key: CORS_ORIGINS
+        sync: false
+      - key: TRUSTED_HOSTS
+        sync: false
+      - key: STORAGE_BACKEND
+        value: supabase
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_SERVICE_ROLE_KEY
+        sync: false
+      - key: SUPABASE_STORAGE_BUCKET
+        value: challenge-images
+      - key: SIGNED_URL_TTL_SECONDS
+        value: "900"
+      - key: ACCESS_TOKEN_EXPIRE_MINUTES
+        value: "480"
+      - key: LOGIN_MAX_ATTEMPTS
+        value: "5"
+      - key: LOGIN_WINDOW_SECONDS
+        value: "300"
+      - key: MAX_IMAGE_BYTES
+        value: "8388608"
+      - key: MAX_REQUEST_BYTES
+        value: "12582912"

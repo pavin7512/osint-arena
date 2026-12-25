@@ -1,0 +1,5 @@
+Alembic migrations for PHOTO OSINT ARENA. Run from the backend folder:
+
+    alembic upgrade head
+
+The database URL comes from DATABASE_URL (see app/core/config.py and .env.example).

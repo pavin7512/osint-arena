@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Private Leaderboard · Photo OSINT Arena</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/styles.css">
+</head>
+<body data-role="admin" data-page="leaderboard">
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="Primary navigation"></aside>
+    <div class="sidebar-scrim" id="sidebar-scrim"></div>
+    <div class="app-main">
+      <header class="topbar" id="topbar"></header>
+      <main class="page">
+        <div class="page-heading">
+          <div>
+            <span class="eyebrow">Organizer only</span>
+            <h1>Private Leaderboard</h1>
+            <p>Ranked by highest total score, then evidence verification, then geographical accuracy, then the earlier valid submission. Participants can never access this page.</p>
+          </div>
+          <div class="page-actions">
+            <button type="button" class="btn btn-primary" id="leaderboard-export-btn"><i data-lucide="download"></i>Export CSV</button>
+          </div>
+        </div>
+
+        <div class="mini-note mb-3">
+          <i data-lucide="lock-keyhole"></i>
+          <span><strong>Private data:</strong> this leaderboard is available only to authenticated administrators. The API rejects participant and judge requests. Maximum available marks include every currently published challenge.</span>
+        </div>
+
+        <section class="card filter-bar" aria-label="Leaderboard filters">
+          <div class="filter-field wide">
+            <label for="leaderboard-search">Search</label>
+            <div class="search-wrap"><i data-lucide="search"></i><input id="leaderboard-search" type="search" placeholder="Participant ID, name or college" autocomplete="off"></div>
+          </div>
+          <div class="filter-field">
+            <label for="leaderboard-college">College</label>
+            <input id="leaderboard-college" type="search" placeholder="Filter by college" autocomplete="off">
+          </div>
+          <div class="filter-field">
+            <label for="leaderboard-sort">Sort by</label>
+            <select id="leaderboard-sort">
+              <option value="rank">Official rank</option>
+              <option value="total_score">Total score</option>
+              <option value="percentage">Percentage</option>
+              <option value="evidence_score">Evidence score</option>
+              <option value="geo_accuracy_score">Geographical accuracy</option>
+              <option value="challenges_completed">Challenges completed</option>
+              <option value="last_submission_at">Last submission</option>
+              <option value="participant_code">Participant ID</option>
+              <option value="participant_name">Participant name</option>
+              <option value="college">College</option>
+            </select>
+          </div>
+          <div class="filter-field" style="flex:0 1 130px;">
+            <label for="leaderboard-order">Direction</label>
+            <select id="leaderboard-order"><option value="asc">Ascending</option><option value="desc">Descending</option></select>
+          </div>
+        </section>
+
+        <section class="card table-card">
+          <div class="card-head">
+            <div><h2>Standings</h2><p id="leaderboard-summary">Loading standings…</p></div>
+            <div class="head-actions"><span class="badge badge-accent"><i data-lucide="eye-off"></i>Organizer view</span></div>
+          </div>
+          <div class="table-wrap" id="leaderboard-table" style="margin-top:14px;"><div class="loading-block"><span class="spinner"></span><span>Calculating scores…</span></div></div>
+        </section>
+        <div id="leaderboard-pagination"></div>
+      </main>
+    </div>
+  </div>
+  <div id="modal-root"></div>
+  <div id="toast-root" aria-live="polite"></div>
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+  <script src="/config/runtime.js"></script>
+  <script src="/config/api.js"></script>
+  <script src="/assets/js/api.js"></script>
+  <script src="/assets/js/ui.js"></script>
+  <script src="/assets/js/shell.js"></script>
+  <script src="/assets/js/admin.js"></script>
+</body>
+</html>

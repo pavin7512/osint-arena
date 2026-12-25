@@ -1,0 +1,12 @@
+# Netlify configuration for PHOTO OSINT ARENA (free tier).
+# The frontend is a static multi-page site. No build framework is required.
+[build]
+  command = "bash scripts/build-frontend.sh"
+  publish = "frontend"
+
+[build.environment]
+  # API_BASE_URL must be set in Netlify: Site configuration -> Environment variables.
+  # Example: API_BASE_URL = https://photo-osint-arena-api.onrender.com/api/v1
+  NODE_VERSION = "20"
+
+# Security headers (CSP, frame denial, referrer policy) live in frontend/_headers.

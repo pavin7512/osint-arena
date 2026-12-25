@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Participants · Photo OSINT Arena</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/styles.css">
+</head>
+<body data-role="admin" data-page="participants">
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="Primary navigation"></aside>
+    <div class="sidebar-scrim" id="sidebar-scrim"></div>
+    <div class="app-main">
+      <header class="topbar" id="topbar"></header>
+      <main class="page">
+        <div class="page-heading">
+          <div>
+            <span class="eyebrow">People</span>
+            <h1>Participants</h1>
+            <p>Create participant accounts, edit details, reset temporary passwords and disable access. Participant IDs are generated automatically.</p>
+          </div>
+          <div class="page-actions">
+            <button type="button" class="btn btn-primary" id="add-participant-btn"><i data-lucide="user-plus"></i>Add participant</button>
+          </div>
+        </div>
+
+        <section class="card filter-bar" aria-label="Participant filters">
+          <div class="filter-field wide">
+            <label for="participant-search">Search</label>
+            <div class="search-wrap"><i data-lucide="search"></i><input id="participant-search" type="search" placeholder="Name, participant ID, email, username or college" autocomplete="off"></div>
+          </div>
+          <div class="filter-field">
+            <label for="participant-status">Account status</label>
+            <select id="participant-status"><option value="">All accounts</option><option value="true">Active</option><option value="false">Disabled</option></select>
+          </div>
+        </section>
+
+        <section class="card table-card">
+          <div class="table-wrap" id="participants-table"><div class="loading-block"><span class="spinner"></span><span>Loading participants…</span></div></div>
+        </section>
+        <div id="participants-pagination"></div>
+      </main>
+    </div>
+  </div>
+  <div id="modal-root"></div>
+  <div id="toast-root" aria-live="polite"></div>
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+  <script src="/config/runtime.js"></script>
+  <script src="/config/api.js"></script>
+  <script src="/assets/js/api.js"></script>
+  <script src="/assets/js/ui.js"></script>
+  <script src="/assets/js/shell.js"></script>
+  <script src="/assets/js/admin.js"></script>
+</body>
+</html>

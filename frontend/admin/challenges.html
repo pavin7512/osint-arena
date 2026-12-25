@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Challenge Management · Photo OSINT Arena</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/styles.css">
+</head>
+<body data-role="admin" data-page="challenges">
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="Primary navigation"></aside>
+    <div class="sidebar-scrim" id="sidebar-scrim"></div>
+    <div class="app-main">
+      <header class="topbar" id="topbar"></header>
+      <main class="page">
+        <div class="page-heading">
+          <div>
+            <span class="eyebrow">Investigation library</span>
+            <h1>Challenge Management</h1>
+            <p>Upload photographs into private storage, build investigation questions, set rubrics and publish challenges when they are ready.</p>
+          </div>
+          <div class="page-actions">
+            <button type="button" class="btn btn-primary" id="add-challenge-btn"><i data-lucide="plus"></i>Create challenge</button>
+          </div>
+        </div>
+
+        <section class="card filter-bar" aria-label="Challenge filters">
+          <div class="filter-field wide">
+            <label for="challenge-search">Search</label>
+            <div class="search-wrap"><i data-lucide="search"></i><input id="challenge-search" type="search" placeholder="Search by title or description" autocomplete="off"></div>
+          </div>
+          <div class="filter-field">
+            <label for="challenge-status">Status</label>
+            <select id="challenge-status"><option value="">All statuses</option><option value="draft">Draft</option><option value="published">Published</option><option value="unpublished">Unpublished</option><option value="archived">Archived</option></select>
+          </div>
+          <div class="filter-field">
+            <label for="challenge-difficulty">Difficulty</label>
+            <select id="challenge-difficulty"><option value="">All levels</option><option value="easy">Easy</option><option value="medium">Medium</option><option value="hard">Hard</option><option value="expert">Expert</option></select>
+          </div>
+          <div class="filter-field">
+            <label for="challenge-category">Category</label>
+            <select id="challenge-category"><option value="">All categories</option></select>
+          </div>
+        </section>
+
+        <div id="challenges-grid" class="challenge-admin-grid"><div class="loading-block" style="grid-column:1/-1;"><span class="spinner"></span><span>Loading challenges…</span></div></div>
+        <div id="challenges-pagination"></div>
+      </main>
+    </div>
+  </div>
+  <div id="modal-root"></div>
+  <div id="toast-root" aria-live="polite"></div>
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+  <script src="/config/runtime.js"></script>
+  <script src="/config/api.js"></script>
+  <script src="/assets/js/api.js"></script>
+  <script src="/assets/js/ui.js"></script>
+  <script src="/assets/js/shell.js"></script>
+  <script src="/assets/js/admin.js"></script>
+</body>
+</html>
